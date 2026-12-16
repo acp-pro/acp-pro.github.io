@@ -1,7 +1,7 @@
 ---
-import { ArrowUpRight, Download } from '@lucide/astro';
 import { agents } from '../data/agents';
 import { formatCount, type InstallCounts } from '../data/installs';
+import InstallButtons from './InstallButtons.astro';
 
 interface Props {
   counts: InstallCounts;
@@ -13,230 +13,179 @@ const { counts } = Astro.props;
 <section class="hero">
   <div class="page-shell">
     <div class="hero-copy">
-      <p class="eyebrow">ACP Pro · VS Code · Agent Client Protocol</p>
-      <h1>Every ACP coding agent, in one VS Code workspace.</h1>
-      <p class="hero-lede">
-        Each task keeps its own agent, history, and diff. Open the same live
-        session in a browser when you step away.
+      <p class="hero-eyebrow">
+        <span class="dot" aria-hidden="true"></span>
+        Agent Client Protocol · for every VS Code–based editor
       </p>
-      <div class="hero-actions">
-        <a
-          class="button button-primary"
-          href="https://marketplace.visualstudio.com/items?itemName=duclvz.acp-pro"
-        >
-          <Download size={18} aria-hidden="true" />
-          Install for VS Code
-          <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
-        <a class="text-link" href="https://open-vsx.org/extension/duclvz/acp-pro">
-          Install from Open VSX
-          <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
-      </div>
-      <p class="compat-note">VS Code 1.96 or later · Free core · No account</p>
+      <h1>
+        Every ACP coding agent.
+        <span>Any VS Code–based editor.</span>
+      </h1>
+      <p class="hero-lede">
+        Run Claude Code, Codex, Copilot, Grok, Qwen and any other ACP agent side
+        by side, one tab per task. Read every tool call and diff before you
+        accept it, and follow the same session from your phone. The core is
+        free, with no account.
+      </p>
     </div>
 
-    <div class="rule" aria-hidden="true"></div>
+    <InstallButtons />
+    <p class="compat-note">
+      Free core · No account · No telemetry · VS Code 1.96+ · Node.js 20+ for
+      agents launched with npx
+    </p>
+
     <dl class="hero-stats" aria-label="Product highlights">
       <div>
-        <dt>installs</dt>
+        <dt>Installs</dt>
         <dd>{formatCount(counts.total)}</dd>
         <p>
-          {formatCount(counts.marketplaceInstalls)} Marketplace installs · {formatCount(counts.openVsxDownloads)} Open VSX downloads
+          {formatCount(counts.openVsxDownloads)} Open VSX · {formatCount(counts.marketplaceInstalls)} Marketplace
         </p>
       </div>
       <div>
-        <dt>agents</dt>
-        <dd>{agents.length} built-in</dd>
-        <p>Plus any ACP agent</p>
+        <dt>Agents</dt>
+        <dd>{agents.length} built in</dd>
+        <p>Plus any agent that speaks ACP</p>
       </div>
       <div>
-        <dt>price</dt>
+        <dt>Price</dt>
         <dd>Free</dd>
-        <p>Pro adds remote control</p>
+        <p>Pro only adds remote-access controls</p>
       </div>
     </dl>
-    <div class="rule" aria-hidden="true"></div>
 
-    <div class="hero-media">
-      <div class="window dark-surface">
-        <video
-          width="1280"
-          height="800"
-          autoplay
-          muted
-          loop
-          playsinline
-          controls
-          poster="/assets/acp-pro-demo-poster.jpg"
-          aria-label="ACP Pro demo: pick an agent, watch the run, then open the same session on a phone"
-        >
-          <source src="/assets/acp-pro-demo.webm" type="video/webm" />
-          <source src="/assets/acp-pro-demo.mp4" type="video/mp4" />
-        </video>
-        <img
-          class="demo-still"
-          src="/assets/acp-pro-demo-poster.jpg"
-          alt="ACP Pro in VS Code with the agent picker beside an open TypeScript file"
-          width="1280"
-          height="800"
-          decoding="async"
-        />
-      </div>
-    </div>
+    <figure class="frame hero-shot">
+      <img
+        src="/assets/acp-pro-demo-phone.jpg"
+        alt="A Claude Code session in ACP Pro inside VS Code, with the same session open in a phone-sized browser on the right"
+        width="1600"
+        height="1000"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption>The same Claude Code session in VS Code and in a phone browser.</figcaption>
+    </figure>
   </div>
 </section>
 
 <style>
   .hero {
-    padding: clamp(2.5rem, 6vw, 4.5rem) 0 0;
+    padding: clamp(3rem, 7vw, 4.5rem) 0 0;
   }
 
   .hero-copy {
-    max-width: 46rem;
-    padding-bottom: clamp(1.75rem, 4vw, 2.5rem);
+    max-width: 52rem;
   }
 
-  .hero-copy h1 {
-    margin: 0.85rem 0 0;
-    font-size: clamp(2.25rem, 5.4vw, 3.75rem);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -0.028em;
-    text-wrap: pretty;
+  .hero-eyebrow {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  h1 {
+    margin: 1.25rem 0 0;
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  h1 span {
+    display: block;
+    color: var(--accent);
   }
 
   .hero-lede {
-    max-width: 40rem;
-    margin: 1.25rem 0 0;
-    color: var(--muted);
-    font-size: clamp(1.02rem, 1.8vw, 1.125rem);
+    max-width: 42.5rem;
+    margin: 1.4rem 0 0;
+    color: #b4bdc6;
+    font-size: clamp(1.0625rem, 1.8vw, 1.1875rem);
     line-height: 1.6;
     text-wrap: pretty;
   }
 
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 18px;
-    margin-top: 1.5rem;
-  }
-
-  .text-link {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
-    gap: 6px;
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  .text-link:hover {
-    color: var(--muted);
+  .hero :global(.install-buttons) {
+    margin-top: 2rem;
   }
 
   .compat-note {
     margin: 1rem 0 0;
     color: var(--muted-subtle);
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     line-height: 1.55;
-  }
-
-  .hero-media {
-    min-width: 0;
-    padding-top: clamp(1.5rem, 3vw, 2rem);
-  }
-
-  .window {
-    overflow: hidden;
-    border-radius: 0;
-    border-left: none;
-    border-right: none;
-  }
-
-  .window video,
-  .window .demo-still {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1280 / 800;
-    background: #0c0f12;
-  }
-
-  .window video {
-    display: block;
-  }
-
-  .window .demo-still {
-    display: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .window video {
-      display: none;
-    }
-
-    .window .demo-still {
-      display: block;
-    }
   }
 
   .hero-stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-    margin: 0;
+    margin: 2.5rem 0 0;
+    border-block: 1px solid var(--line);
   }
 
   .hero-stats div {
-    padding: 1.1rem 1rem 1.1rem 0;
-    border-right: 1px solid var(--line);
+    padding: 1.1rem 1.25rem 1.1rem 0;
   }
 
   .hero-stats div + div {
-    padding-left: 1rem;
-  }
-
-  .hero-stats div:last-child {
-    border-right: none;
+    padding-left: 1.25rem;
   }
 
   .hero-stats dt {
     color: var(--muted-subtle);
     font-family: var(--font-mono);
     font-size: 0.6875rem;
-    font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
   .hero-stats dd {
-    margin: 0.4rem 0 0;
-    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    margin: 0.35rem 0 0;
+    font-size: 1.75rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
   }
 
   .hero-stats p {
-    margin: 0.35rem 0 0;
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    line-height: 1.45;
+    margin: 0.15rem 0 0;
+    color: var(--muted-subtle);
+    font-size: 0.8125rem;
   }
 
-  @media (max-width: 620px) {
-    .hero-actions {
-      flex-direction: column;
-      align-items: stretch;
-    }
+  .hero-shot {
+    margin-top: 3rem;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  }
 
-    .text-link {
-      justify-content: center;
-    }
+  .hero-shot figcaption {
+    padding: 12px 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
 
+  @media (max-width: 640px) {
     .hero-stats {
       grid-template-columns: 1fr;
     }
@@ -244,12 +193,10 @@ const { counts } = Astro.props;
     .hero-stats div,
     .hero-stats div + div {
       padding-left: 0;
-      border-right: none;
-      border-bottom: 1px solid var(--line);
     }
 
-    .hero-stats div:last-child {
-      border-bottom: none;
+    .hero-stats div + div {
+      border-top: 1px solid var(--line);
     }
   }
 </style>

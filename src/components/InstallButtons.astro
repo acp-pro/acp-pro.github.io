@@ -1,0 +1,32 @@
+---
+import { links } from '../data/links';
+---
+
+<div class="install-buttons">
+  <a class="install-card primary" href={links.openVsx}>
+    <strong>Install from Open VSX →</strong>
+    <span>Cursor, Windsurf, VSCodium, Trae</span>
+  </a>
+  <a class="install-card" href={links.marketplace}>
+    <strong>Install for VS Code →</strong>
+    <span>Visual Studio Marketplace</span>
+  </a>
+</div>
+
+<style>
+  .install-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .install-buttons a {
+    flex: 0 1 300px;
+  }
+
+  @media (max-width: 640px) {
+    .install-buttons a {
+      flex: 1 1 100%;
+    }
+  }
+</style>

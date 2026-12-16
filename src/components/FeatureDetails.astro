@@ -1,0 +1,75 @@
+---
+const columns = [
+  [
+    'Queue a follow-up, steer mid-run, or stop and send',
+    'Mention files or line ranges, send the editor selection',
+    'Schedule a draft with a timer like <code>4m</code> or <code>1h4m</code>',
+    'Slash commands and skills in the composer',
+  ],
+  [
+    'Mermaid diagrams with pan, zoom and SVG export',
+    'Highlighted code, LaTeX and wide tables that scroll',
+    'Searchable live and recent sessions, one-click fork',
+    'Idle sessions released after a timeout, under a cap you set',
+  ],
+];
+---
+
+<section class="details" aria-labelledby="details-heading">
+  <div class="page-shell">
+    <div class="details-box">
+      <h2 id="details-heading">The details you notice after a week</h2>
+      <div class="details-cols">
+        {
+          columns.map((items) => (
+            <ul>
+              {items.map((item) => (
+                <li set:html={item} />
+              ))}
+            </ul>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .details {
+    padding-bottom: clamp(4rem, 8vw, 5.5rem);
+  }
+
+  .details-box {
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    padding: clamp(24px, 4vw, 44px);
+    background: var(--panel);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .details-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0 40px;
+    margin-top: 1.6rem;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 11px 0;
+    border-top: 1px solid #1f262c;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+</style>
