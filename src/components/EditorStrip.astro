@@ -1,0 +1,78 @@
+---
+const editors = ['VS Code', 'Cursor', 'Windsurf', 'VSCodium', 'Trae'];
+const remotes = ['Remote SSH', 'WSL', 'Dev Containers', 'Codespaces'];
+---
+
+<section class="editor-strip" aria-label="Supported editors">
+  <div class="page-shell strip-inner">
+    <p class="label">Runs in</p>
+    <ul class="editors">
+      {editors.map((name) => <li>{name}</li>)}
+    </ul>
+    <span class="divider" aria-hidden="true"></span>
+    <ul class="remotes">
+      {remotes.map((name) => <li>{name}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .editor-strip {
+    padding: 2.5rem 0;
+  }
+
+  .strip-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+  }
+
+  .label {
+    margin: 0;
+    color: var(--muted-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .editors {
+    gap: 10px 24px;
+    color: #d3d9df;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .remotes {
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+
+  .remotes li {
+    border: 1px solid var(--line-bold);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+
+  .divider {
+    width: 1px;
+    height: 22px;
+    background: var(--line-bold);
+  }
+
+  @media (max-width: 760px) {
+    .divider {
+      display: none;
+    }
+  }
+</style>

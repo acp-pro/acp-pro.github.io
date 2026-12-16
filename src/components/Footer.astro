@@ -1,120 +1,68 @@
 ---
-import { ArrowUpRight, GitBranch } from '@lucide/astro';
+import { links } from '../data/links';
+
+const footerLinks = [
+  { href: links.openVsx, label: 'Open VSX' },
+  { href: links.marketplace, label: 'Marketplace' },
+  { href: links.proLicense, label: 'Pro license' },
+  { href: links.issues, label: 'Report an issue' },
+  { href: links.registry, label: 'ACP Registry' },
+];
 ---
 
 <footer class="site-footer">
   <div class="page-shell footer-inner">
-    <div>
-      <a class="footer-brand" href="/">
-        <img src="/assets/icon.png" alt="" width="28" height="28" />
-        <span>ACP Pro</span>
-      </a>
-      <p>ACP coding agents in one VS Code workspace.</p>
+    <div class="footer-brand">
+      <img src="/assets/icon.png" alt="" width="22" height="22" />
+      <span>ACP Pro, built by <a href={links.author}>@duclvz</a></span>
     </div>
-    <div class="footer-links">
-      <a href="https://marketplace.visualstudio.com/items?itemName=duclvz.acp-pro">
-        Marketplace
-        <ArrowUpRight size={14} aria-hidden="true" />
-      </a>
-      <a href="https://open-vsx.org/extension/duclvz/acp-pro">
-        Open VSX
-        <ArrowUpRight size={14} aria-hidden="true" />
-      </a>
-      <a href="https://github.com/acp-pro/acp-pro.github.io">
-        <GitBranch size={14} aria-hidden="true" />
-        GitHub
-      </a>
-      <a href="https://duclvz.gumroad.com/l/acp-pro">
-        Pro license
-        <ArrowUpRight size={14} aria-hidden="true" />
-      </a>
-      <a href="https://github.com/duclvz">
-        @duclvz
-        <ArrowUpRight size={14} aria-hidden="true" />
-      </a>
-    </div>
+    <nav aria-label="Footer">
+      {footerLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
   </div>
 </footer>
 
 <style>
   .site-footer {
     border-top: 1px solid var(--line);
-    padding: 1.75rem 0;
-    background: var(--bg);
+    padding: 2rem 0 2.5rem;
+    color: var(--muted-subtle);
+    font-size: 0.875rem;
   }
 
   .footer-inner {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
-  }
-
-  .footer-brand,
-  .footer-links,
-  .footer-links a {
-    display: flex;
-    align-items: center;
+    gap: 16px 32px;
   }
 
   .footer-brand {
+    display: flex;
+    align-items: center;
     gap: 10px;
-    font-size: 0.95rem;
-    font-weight: 700;
-  }
-
-  .footer-brand:focus-visible {
-    outline-offset: 4px;
-    border-radius: 6px;
   }
 
   .footer-brand img {
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--line-strong);
+    border-radius: 6px;
   }
 
-  .site-footer p {
-    margin: 0.45rem 0 0;
-    color: var(--muted);
-    font-size: 0.875rem;
-    line-height: 1.5;
+  .footer-brand a {
+    color: var(--ink-soft);
   }
 
-  .footer-links {
+  nav {
+    display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 1rem 1.15rem;
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
+    gap: 8px 22px;
   }
 
-  .footer-links a {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 0.25rem 0.05rem;
-    border-radius: 4px;
-    transition: color var(--dur-state) var(--ease-feedback);
+  nav a {
+    color: #b4bdc6;
   }
 
-  .footer-links a:hover {
-    color: var(--ink);
-  }
-
-  .footer-links a:focus-visible {
-    outline-offset: 4px;
-  }
-
-  @media (max-width: 720px) {
-    .footer-inner {
-      align-items: flex-start;
-      flex-direction: column;
-    }
-
-    .footer-links {
-      justify-content: flex-start;
-    }
+  a:hover {
+    color: var(--accent);
   }
 </style>

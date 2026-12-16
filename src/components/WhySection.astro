@@ -1,0 +1,84 @@
+---
+import { AppWindow, Blocks, Eye, Smartphone } from '@lucide/astro';
+
+const reasons = [
+  {
+    icon: Blocks,
+    title: 'Any ACP agent, not just three',
+    body: 'Nine agents are ready to launch. Add any other ACP agent with its command, or pick one from the ACP Registry.',
+  },
+  {
+    icon: AppWindow,
+    title: 'One tab per task',
+    body: 'Each session keeps its own agent, model, permissions, folder and history. Run several at once, fork one, or resume it later.',
+  },
+  {
+    icon: Eye,
+    title: 'Runs you can inspect',
+    body: 'The plan, every tool call and every file diff stay in the transcript, with tokens and cost beside them.',
+  },
+  {
+    icon: Smartphone,
+    title: 'Follow it from your phone',
+    body: 'Open the live workspace in a browser to check a long run. You can switch it off for any workspace.',
+  },
+];
+---
+
+<section id="why" class="section why">
+  <div class="page-shell">
+    <p class="eyebrow">Why ACP Pro</p>
+    <h2 class="section-title">
+      Built-in editor agents cover a few vendors. ACP Pro runs any agent, in the
+      editor you already use.
+    </h2>
+    <div class="why-grid">
+      {
+        reasons.map(({ icon: Icon, title, body }) => (
+          <article>
+            <Icon size={26} aria-hidden="true" />
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .why {
+    border-top: 1px solid var(--line);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 2.75rem;
+  }
+
+  article {
+    padding: 26px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+  }
+
+  article :global(svg) {
+    color: var(--accent);
+  }
+
+  h3 {
+    margin: 1.1rem 0 0;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+const points = [
+  'The bridge runs inside the extension and listens on <code>127.0.0.1</code> by default',
+  'A browser joins with a share code, scoped to one workspace',
+  'Turn it off per workspace under Settings → Bridge Server',
+];
+---
+
+<section id="remote" class="section section-alt">
+  <div class="page-shell remote-inner">
+    <div>
+      <p class="eyebrow">Browser access</p>
+      <h2 class="section-title">Step away from the desk. Keep the session.</h2>
+      <p class="section-lede">
+        Open the live workspace from a desktop or phone browser to check a long
+        run, or invite someone to review the evidence. The agent keeps running
+        in your editor.
+      </p>
+      <p class="section-lede">
+        On the free plan the browser view is read-only. Pro lets you switch
+        viewers to full write, so you can reply to the agent from your phone.
+      </p>
+    </div>
+    <ol class="points">
+      {
+        points.map((point, index) => (
+          <li>
+            <span class="n" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span set:html={point} />
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .remote-inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(32px, 5vw, 48px);
+  }
+
+  .points {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .points li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--panel-strong);
+    font-size: 0.9375rem;
+  }
+
+  .n {
+    min-width: 26px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 880px) {
+    .remote-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

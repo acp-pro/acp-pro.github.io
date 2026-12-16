@@ -1,154 +1,196 @@
 ---
-import { ArrowUpRight, Check, KeyRound } from '@lucide/astro';
+import { ArrowUpRight } from '@lucide/astro';
+import { links, proMinimumPrice } from '../data/links';
 
-const included = [
-  'Core ACP chat experience remains free',
-  'Persistent custom browser access code',
-  'Owner password for browser control',
-  'Read-only/full-write browser toggle',
-  'One activation across a VS Code client profile',
-  'Offline-resilient validated license state',
+type Cell = { kind: 'yes' } | { kind: 'no' } | { kind: 'text'; text: string; note?: string };
+
+const yes: Cell = { kind: 'yes' };
+const no: Cell = { kind: 'no' };
+
+const rows: Array<{ feature: string; free: Cell; pro: Cell; strong?: boolean }> = [
+  { feature: 'All agents and parallel sessions', free: yes, pro: yes },
+  { feature: 'Tool calls, diffs, tokens and cost', free: yes, pro: yes },
+  { feature: 'Markdown, Mermaid and LaTeX answers', free: yes, pro: yes },
+  {
+    feature: 'Open a session in a browser',
+    free: { kind: 'text', text: 'View only, new code each activation' },
+    pro: yes,
+  },
+  { feature: 'Reply to the agent from the browser', free: no, pro: yes },
+  { feature: 'Persistent custom access code', free: no, pro: yes },
+  { feature: 'Owner password for browser control', free: no, pro: yes },
+  { feature: 'Read-only or full-write switch for viewers', free: no, pro: yes },
+  {
+    feature: 'Activation',
+    free: { kind: 'text', text: 'Not needed' },
+    pro: { kind: 'text', text: 'One per VS Code profile' },
+  },
+  {
+    feature: 'Price',
+    free: { kind: 'text', text: 'Free' },
+    pro: { kind: 'text', text: `From ${proMinimumPrice}`, note: 'Pay what you want' },
+    strong: true,
+  },
 ];
 ---
 
-<section id="license" class="section license">
-  <div class="page-shell license-grid">
-    <div class="license-card dark-surface">
-      <p class="eyebrow">License</p>
-      <KeyRound size={22} aria-hidden="true" />
-      <h2>
-        Free to use.
-        <span class="muted-line">Pro controls who can open the browser view.</span>
-      </h2>
-      <p>
-        The agent workflow stays free. A Pro license adds a persistent access
-        code, an owner password, and a read-only or full-write switch. One
-        activation follows your VS Code profile.
-      </p>
-      <a class="button button-primary" href="https://duclvz.gumroad.com/l/acp-pro">
+<section id="pricing" class="section">
+  <div class="page-shell">
+    <p class="eyebrow">Free vs Pro</p>
+    <h2 class="section-title">
+      The agent workflow is free. Pro controls who can open the browser view.
+    </h2>
+    <p class="section-lede">
+      You never need Pro to work with agents. On the free plan the browser view
+      is read-only. Pro adds a fixed access code, an owner password and a switch
+      that lets viewers write.
+    </p>
+
+    <div class="table-wrap">
+      <table class="plans">
+        <thead>
+          <tr>
+            <th scope="col">Feature</th>
+            <th scope="col">Free</th>
+            <th scope="col" class="pro-col">Pro</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row) => (
+              <tr class:list={{ strong: row.strong }}>
+                <th scope="row">{row.feature}</th>
+                {[row.free, row.pro].map((cell, index) => (
+                  <td class:list={{ pro: index === 1 }}>
+                    {cell.kind === 'yes' && (
+                      <span class="yes"><span aria-hidden="true">✓</span><span class="sr-only">Included</span></span>
+                    )}
+                    {cell.kind === 'no' && (
+                      <span class="no"><span aria-hidden="true">—</span><span class="sr-only">Not included</span></span>
+                    )}
+                    {cell.kind === 'text' && (
+                      <>
+                        {cell.text}
+                        {cell.note && <span class="note">{cell.note}</span>}
+                      </>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="actions">
+      <a class="button button-primary" href="#install">Install free</a>
+      <a class="button button-pro" href={links.proLicense}>
         Get a Pro license
         <ArrowUpRight size={16} aria-hidden="true" />
       </a>
-    </div>
-    <div class="included surface">
-      <p class="eyebrow">What Pro adds</p>
-      <ul>
-        {
-          included.map((item) => (
-            <li>
-              <Check size={16} aria-hidden="true" />
-              <span>{item}</span>
-            </li>
-          ))
-        }
-      </ul>
     </div>
   </div>
 </section>
 
 <style>
-  .license {
-    background: var(--bg-subtle);
-    border-block: 1px solid var(--line);
+  .table-wrap {
+    margin-top: 2.25rem;
+    overflow-x: auto;
   }
 
-  .license-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.7fr);
-    gap: 0;
+  .plans {
+    width: 100%;
+    min-width: 560px;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius);
-    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: clip;
+    font-size: 0.9375rem;
   }
 
-  .license-card,
-  .included {
-    border: none;
-    border-radius: 0;
-    padding: clamp(1.5rem, 4vw, 2.5rem);
+  .plans th,
+  .plans td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line-strong);
+    text-align: left;
+    vertical-align: middle;
   }
 
-  .license-card .eyebrow {
-    color: #7d7d7d;
-    margin: 0 0 1.1rem;
+  .plans tbody tr:last-child th,
+  .plans tbody tr:last-child td {
+    border-bottom: none;
   }
 
-  .license-card svg {
-    color: var(--accent);
+  .plans thead th {
+    background: var(--panel-strong);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
-  .license-card h2 {
-    max-width: 28rem;
-    margin: 1.1rem 0 0;
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
+  .plans thead th:first-child {
+    width: 56%;
+  }
+
+  .plans thead .pro-col {
+    color: var(--pro);
+  }
+
+  .plans tbody th {
+    font-weight: 500;
+  }
+
+  .plans td {
+    color: var(--ink-soft);
+  }
+
+  .plans td.pro {
+    background: rgba(242, 199, 110, 0.04);
+  }
+
+  .plans .strong th,
+  .plans .strong td {
+    color: var(--ink);
     font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.022em;
-    text-wrap: pretty;
   }
 
-  .license-card h2 .muted-line {
-    display: block;
-    color: #a3a3a3;
+  .yes {
+    color: var(--accent);
     font-weight: 600;
   }
 
-  .license-card p {
-    max-width: 36rem;
-    margin: 1.1rem 0 0;
-    color: #a3a3a3;
-    font-size: 0.98rem;
-    line-height: 1.6;
+  .no {
+    color: var(--faint);
   }
 
-  .license-card .button {
+  .note {
+    display: block;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-top: 1.5rem;
   }
 
-  .included {
-    border-left: 1px solid var(--line-strong);
-    background: var(--panel);
+  .actions .button {
+    min-height: 48px;
   }
 
-  .included ul {
-    display: grid;
-    gap: 0;
-    margin: 1rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .included li {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 12px;
-    align-items: start;
-    border-top: 1px solid var(--line);
-    padding: 0.85rem 0;
-    color: var(--ink);
-    font-size: 0.92rem;
-    font-weight: 500;
-    line-height: 1.45;
-  }
-
-  .included li:first-child {
-    border-top: none;
-    padding-top: 0;
-  }
-
-  .included li svg {
-    margin-top: 2px;
-    color: var(--accent);
-  }
-
-  @media (max-width: 820px) {
-    .license-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .included {
-      border-left: none;
-      border-top: 1px solid var(--line-strong);
+  @media (max-width: 760px) {
+    .plans th,
+    .plans td {
+      padding: 12px 10px;
+      font-size: 0.875rem;
     }
   }
 </style>

@@ -1,11 +1,16 @@
 ---
 import AgentStrip from '../components/AgentStrip.astro';
 import ClosingCTA from '../components/ClosingCTA.astro';
+import EditorStrip from '../components/EditorStrip.astro';
 import FAQ from '../components/FAQ.astro';
+import FeatureDetails from '../components/FeatureDetails.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import PricingLicenseSection from '../components/PricingLicenseSection.astro';
+import PrivacySection from '../components/PrivacySection.astro';
+import RemoteSection from '../components/RemoteSection.astro';
+import WhySection from '../components/WhySection.astro';
 import WorkflowShowcase from '../components/WorkflowShowcase.astro';
 import { getInstallCounts } from '../data/installs';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -17,11 +22,16 @@ const counts = await getInstallCounts();
   <Header />
   <main id="main-content">
     <Hero counts={counts} />
+    <EditorStrip />
+    <WhySection />
     <AgentStrip />
     <WorkflowShowcase />
+    <FeatureDetails />
+    <RemoteSection />
     <PricingLicenseSection />
+    <PrivacySection />
     <FAQ />
-    <ClosingCTA counts={counts} />
+    <ClosingCTA />
   </main>
   <Footer />
 </BaseLayout>

@@ -1,0 +1,90 @@
+---
+const groups = [
+  {
+    title: 'Stays on your machine',
+    items: [
+      'No ACP Pro account. Agents use the logins you already have.',
+      'Agents run locally from their own ACP command.',
+      'Short-lived credentials are kept out of settings and session history.',
+    ],
+  },
+  {
+    title: 'Browser bridge',
+    items: [
+      'Listens on 127.0.0.1 unless you change it.',
+      'Checks the request origin and workspace permissions before acting.',
+      'Share-code sign-in, with limited owner-password attempts.',
+      'Off switch per workspace.',
+    ],
+  },
+  {
+    title: 'What goes over the network',
+    items: [
+      'npm, when a built-in agent starts with npx.',
+      'The ACP Registry, when you browse for agents.',
+      'The license server over HTTPS, for Pro only.',
+    ],
+    highlight: 'No telemetry. Your data is never sent anywhere.',
+  },
+];
+---
+
+<section id="privacy" class="section section-alt">
+  <div class="page-shell">
+    <p class="eyebrow">Privacy and security</p>
+    <h2 class="section-title">
+      Agents can run commands. Here is exactly what ACP Pro does around them.
+    </h2>
+    <div class="privacy-grid">
+      {
+        groups.map((group) => (
+          <div class="card">
+            <h3>{group.title}</h3>
+            <ul>
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+              {group.highlight && <li class="highlight">{group.highlight}</li>}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .privacy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-top: 2.5rem;
+  }
+
+  .card {
+    padding: 24px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--panel-strong);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  ul {
+    display: grid;
+    gap: 8px;
+    margin: 0.9rem 0 0;
+    padding-left: 18px;
+    color: #b4bdc6;
+    font-size: 0.9375rem;
+  }
+
+  .highlight {
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>
