@@ -1,10 +1,18 @@
 ---
-import { links, proMinimumPrice } from '../data/links';
+import { links, proPrice } from '../data/links';
 
 const faqs = [
   {
     q: "It's called Pro. Is it paid?",
-    a: `No. Everything you need to work with agents is free. A Pro license adds controls for browser access, from ${proMinimumPrice}, and you can pay more if you like.`,
+    a: `No. Everything you need to work with agents is free. A Pro license adds controls for browser access, for ${proPrice}, paid once.`,
+  },
+  {
+    q: 'How do I buy Pro?',
+    a: `Pay with PayPal at <a href="${links.proLicense}">duclvz.com</a>, with <a href="${links.refunds}">14 days to ask for a refund</a>. It is not on sale in the EU or UK yet: <a href="${links.contact}">write to me</a> if you are there.`,
+  },
+  {
+    q: 'I bought my key on Gumroad. Does it still work?',
+    a: 'Yes. Your key keeps working, with nothing to do.',
   },
   {
     q: 'Which editors can install it?',

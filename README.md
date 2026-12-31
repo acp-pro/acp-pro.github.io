@@ -4,9 +4,9 @@
 
 ACP Pro brings Agent Client Protocol coding agents into one VS Code workspace. Run the built-in Claude Code, Codex, Grok Build, OpenCode, GitHub Copilot, Qwen Code, Auggie, Qoder, and OpenClaw agents—or add another ACP-compatible agent—while keeping every task’s context isolated in its own tab.
 
-[Product website](https://acp-pro.github.io) · [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=duclvz.acp-pro) · [Open VSX](https://open-vsx.org/extension/duclvz/acp-pro) · [Pro license](https://duclvz.gumroad.com/l/acp-pro)
+[Product website](https://acp-pro.github.io) · [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=duclvz.acp-pro) · [Open VSX](https://open-vsx.org/extension/duclvz/acp-pro) · [Pro license](https://duclvz.com/products/acp-pro#pro)
 
-Current release: **0.4.1** — multiple agents and sessions, file mentions and editor selections, queue/steer/stop-and-send, prompt history and scheduled sends, inspectable tool calls and diffs, rich Markdown/diagram answers, resumable history with session limits, browser sharing, and Pro controls.
+Current release: **0.5.0** — models grouped by provider, approvals kept in reach, multiple agents and sessions, file mentions and editor selections, queue/steer/stop-and-send, prompt history and scheduled sends, inspectable tool calls and diffs, rich Markdown/diagram answers, resumable history with session limits, browser sharing, and Pro controls.
 
 ![ACP Pro demo: pick an agent, watch the run, then open the same session on a phone](public/assets/acp-pro-demo.gif)
 
@@ -45,7 +45,7 @@ Install ACP Pro from either extension registry:
 - [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=duclvz.acp-pro)
 - [Open VSX](https://open-vsx.org/extension/duclvz/acp-pro) for VS Code-compatible editors such as Cursor, Windsurf, and Trae
 
-The core agent workflow is free to install and use. A [Pro license](https://duclvz.gumroad.com/l/acp-pro) unlocks the optional browser-access controls described above.
+The core agent workflow is free to install and use. A [Pro license](https://duclvz.com/products/acp-pro#pro) unlocks the optional browser-access controls described above.
 
 ## About this repository
 
@@ -64,4 +64,4 @@ Pushing `main` runs [the deployment workflow](.github/workflows/deploy.yml), bui
 
 ## Author
 
-ACP Pro is built by [@duclvz](https://github.com/duclvz).
+ACP Pro is built by [Duc Lv](https://duclvz.com).

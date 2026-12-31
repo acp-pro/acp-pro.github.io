@@ -1,6 +1,6 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
-import { links, proMinimumPrice } from '../data/links';
+import { links, proPrice } from '../data/links';
 
 type Cell = { kind: 'yes' } | { kind: 'no' } | { kind: 'text'; text: string; note?: string };
 
@@ -28,7 +28,7 @@ const rows: Array<{ feature: string; free: Cell; pro: Cell; strong?: boolean }> 
   {
     feature: 'Price',
     free: { kind: 'text', text: 'Free' },
-    pro: { kind: 'text', text: `From ${proMinimumPrice}`, note: 'Pay what you want' },
+    pro: { kind: 'text', text: proPrice, note: 'One payment' },
     strong: true,
   },
 ];

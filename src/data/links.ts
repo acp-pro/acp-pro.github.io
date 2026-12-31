@@ -2,12 +2,14 @@ export const links = {
   marketplace:
     'https://marketplace.visualstudio.com/items?itemName=duclvz.acp-pro',
   openVsx: 'https://open-vsx.org/extension/duclvz/acp-pro',
-  proLicense: 'https://duclvz.gumroad.com/l/acp-pro',
+  proLicense: 'https://duclvz.com/products/acp-pro#pro',
   registry: 'https://agentclientprotocol.com/get-started/registry',
   issues: 'https://github.com/acp-pro/acp-pro.github.io/issues',
   repo: 'https://github.com/acp-pro/acp-pro.github.io',
-  author: 'https://github.com/duclvz',
+  refunds: 'https://duclvz.com/refunds',
+  contact: 'https://duclvz.com/contact',
+  author: 'https://duclvz.com',
 } as const;
 
-/** Lowest price on the Gumroad page. Buyers can pay more. */
-export const proMinimumPrice = '$4.99';
+/** The price at duclvz.com. Change it here when it changes there. */
+export const proPrice = '$9.99';
